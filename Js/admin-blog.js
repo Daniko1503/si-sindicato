@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const SENHA_CORRETA = "4321";
-    const API_URL = ["https:/", "api.github.com", "repos", "daniko1503", "si-sindicato", "contents", "blog.html"].join("/");
+    const API_URL = ["https:/", "://github.com", "repos", "daniko1503", "si-sindicato", "contents", "blog.html"].join("/");
 
     const formNoticia = document.getElementById("form-github-noticia");
     const btnCarregar = document.getElementById("btn-carregar-noticias");
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const response = await fetch(API_URL, {
                 headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.v3+json" }
             });
-            if (!response.ok) throw new Error("Erro ao ler blog.html.");
+            if (!response.ok) throw new Error("Erro ao ler blog.html. Verifique o token.");
 
             const fileData = await response.json();
             const rawContent = decodeURIComponent(escape(atob(fileData.content)));

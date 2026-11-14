@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const SENHA_CORRETA = "4321";
-    const API_URL = ["https:/", "api.github.com", "repos", "daniko1503", "si-sindicato", "contents", "index.html"].join("/");
+    const API_URL = ["https:/", "://github.com", "repos", "daniko1503", "si-sindicato", "contents", "index.html"].join("/");
 
     const formConvenio = document.getElementById("form-github-convenio");
     const btnCarregar = document.getElementById("btn-carregar-convenios");
@@ -98,13 +98,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const response = await fetch(API_URL, {
                 headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.v3+json" }
             });
-            if (!response.ok) throw new Error("Erro ao acessar index.html.");
+            if (!response.ok) throw new Error("Erro ao acessar index.html. Verifique o token.");
 
             const fileData = await response.json();
             const rawContent = decodeURIComponent(escape(atob(fileData.content)));
             const match = rawContent.match(/<!-- INICIO CONVENIOS -->([\s\S]*?)<!-- FIM CONVENIOS -->/);
 
-            if (!match) throw new Error("Marcadores de convênios não encontrados no index.html.");
+            if (!match) throw new Error("Marcadores <!-- INICIO CONVENIOS --> e <!-- FIM CONVENIOS --> não encontrados no index.html.");
 
             const tempDiv = document.createElement("div");
             tempDiv.innerHTML = match[1];
