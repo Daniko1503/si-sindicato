@@ -1,0 +1,675 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E RESET
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  color: #333;
+  line-height: 1.6;
+  background-color: #fcfcfc;
+}
+
+/* Adicione esta classe na tag <body> APENAS da página de login/painel */
+body.pagina-painel {
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.secao {
+  padding: 60px 0;
+}
+
+.titulo-secao {
+  text-align: center;
+  font-size: 2rem;
+  color: #0d3b66;
+  margin-bottom: 40px;
+}
+
+.bg-cinza {
+  background-color: #f4f7f6;
+}
+
+.esconde {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. PAINEL DE LOGIN / ADMINISTRAÇÃO
+   ========================================================================== */
+.painel-container {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.painel-container h2 {
+  margin-top: 0;
+  color: #333;
+  text-align: center;
+  font-size: 22px;
+}
+
+.painel-container label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.painel-container input[type="password"],
+.painel-container select,
+.painel-container textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.painel-container textarea {
+  resize: vertical;
+}
+
+.painel-container button {
+  width: 100%;
+  padding: 12px;
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background 0.2s;
+}
+
+.painel-container button:hover {
+  background-color: #004085;
+}
+
+.painel-container button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+.status-msg {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.link-voltar {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #666;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   3. SISTEMA DE ALERTAS DINÂMICOS (TOPO DO SITE)
+   ========================================================================== */
+#painel-alerta {
+  width: 100%;
+  padding: 15px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.alerta-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 45px 0 20px;
+}
+
+#painel-alerta p {
+  margin: 0;
+  flex-grow: 1;
+  font-size: 0.95rem;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.badge-alerta {
+  color: white;
+  padding: 4px 8px;
+  font-weight: bold;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.btn-fechar-alerta {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.btn-fechar-alerta:hover {
+  opacity: 1;
+}
+
+/* Variações de Cor do Alerta */
+.alerta-urgente {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-bottom: 4px solid #dc3545;
+}
+.alerta-urgente .badge-alerta {
+  background-color: #dc3545;
+  animation: piscar 1.5s infinite;
+}
+.alerta-urgente .btn-fechar-alerta { color: #721c24; }
+
+.alerta-informativo {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border-bottom: 4px solid #17a2b8;
+}
+.alerta-informativo .badge-alerta { background-color: #17a2b8; }
+.alerta-informativo .btn-fechar-alerta { color: #0c5460; }
+
+.alerta-sucesso {
+  background-color: #d4edda;
+  color: #155724;
+  border-bottom: 4px solid #28a745;
+}
+.alerta-sucesso .badge-alerta { background-color: #28a745; }
+.alerta-sucesso .btn-fechar-alerta { color: #155724; }
+
+@keyframes piscar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ==========================================================================
+   4. CABEÇALHO E BANNER PRINCIPAL
+   ========================================================================== */
+header {
+  background-color: #0d3b66;
+  color: #fff;
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo h1 {
+  font-size: 1.8rem;
+  color: #f4d35e;
+}
+
+.logo p {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #f4d35e;
+}
+
+.hero {
+    background: linear-gradient(rgba(13, 59, 102, 0.85), rgba(13, 59, 102, 0.85)), url('https://picsum.photos') no-repeat center center/cover;
+    color: #fff;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin: 0 auto 30px auto;
+  max-width: 800px;
+}
+
+.btn-principal {
+  display: inline-block;
+  background-color: #f4d35e;
+  color: #0d3b66;
+  padding: 12px 30px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.btn-principal:hover {
+  background-color: #eeaf61;
+}
+
+/* ==========================================================================
+   5. BLOG, NOTÍCIAS E SIDEBAR
+   ========================================================================== */
+.layout-blog {
+  display: flex;
+  gap: 40px;
+}
+
+.lista-artigos {
+  flex: 2;
+}
+
+.sidebar-blog {
+  flex: 1;
+  min-width: 280px;
+}
+
+.grid-noticias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.card-noticia {
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid #0d3b66;
+}
+
+.categoria {
+  display: inline-block;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #0d3b66;
+  margin-bottom: 5px;
+}
+
+.card-noticia h3 {
+  margin-bottom: 10px;
+  color: #0d3b66;
+}
+
+.card-noticia .data {
+  font-size: 0.85rem;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.ler-mais {
+  display: inline-block;
+  margin-top: 15px;
+  color: #eeaf61;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.widget-newsletter {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid #0d3b66;
+}
+
+.widget-newsletter h3 {
+  color: #0d3b66;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.widget-newsletter p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   6. BENEFÍCIOS E CONVÊNIOS
+   ========================================================================== */
+.grid-beneficios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card-beneficio {
+  background: #fff;
+  padding: 30px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.card-beneficio h4 {
+  color: #0d3b66;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.grid-convenios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.card-convenio {
+  background: #fff;
+  border: 1px solid #eef2f5;
+  padding: 30px 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-convenio:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(13, 59, 102, 0.1);
+}
+
+.icone-convenio {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+.card-convenio h3 {
+  color: #0d3b66;
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.card-convenio p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.tag-desconto {
+  display: inline-block;
+  background-color: #e3f2fd;
+  color: #0d3b66;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   7. FAQ (PERGUNTAS FREQUENTES) E BUSCA
+   ========================================================================== */
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.caixa-busca {
+  margin-bottom: 25px;
+}
+
+.caixa-busca input {
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 1rem;
+  border: 2px solid #eef2f5;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: #fff;
+}
+
+.caixa-busca input:focus {
+  border-color: #0d3b66;
+}
+
+.faq-item {
+  background: #fff;
+  border: 1px solid #eef2f5;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.faq-pergunta {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0d3b66;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.faq-pergunta:hover {
+  background-color: #fcfdfe;
+}
+
+.faq-pergunta::after {
+  content: '+';
+  font-size: 1.4rem;
+  color: #eeaf61;
+  transition: transform 0.3s ease;
+}
+
+.faq-item.ativo .faq-pergunta::after {
+  content: '−';
+  transform: rotate(180deg);
+}
+
+.faq-resposta {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+  background-color: #f9fbfd;
+}
+
+.faq-resposta p {
+  padding: 0 20px 20px 20px;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   8. FORMULÁRIOS DO SITE E ALERTA
+   ========================================================================== */
+.form-container,
+.container-alerta {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2,
+.container-alerta h2 {
+  color: #0d3b66;
+  margin-bottom: 15px;
+}
+
+.form-container p {
+  margin-bottom: 25px;
+  color: #666;
+}
+
+.campo,
+.campo-grupo {
+  margin-bottom: 20px;
+}
+
+.campo label,
+.campo-grupo label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #555;
+}
+
+.campo input,
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.btn-enviar,
+.btn-enviar-alerta {
+  width: 100%;
+  background-color: #0d3b66;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-enviar:hover,
+.btn-enviar-alerta:hover {
+  background-color: #082542;
+}
+
+/* ==========================================================================
+   9. RODAPÉ E WHATSAPP FLUTUANTE
+   ========================================================================== */
+footer {
+  background-color: #111;
+  color: #ccc;
+  padding: 40px 0 10px 0;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+footer h3,
+footer h4 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+  font-size: 0.9rem;
+}
+
+.whatsapp-flutuante {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25d366;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-flutuante:hover {
+  transform: scale(1.05);
+  background-color: #20ba5a;
+}
+
+/* ==========================================================================
+   10. RESPONSIVIDADE (MOBILE E TABLET)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .layout-blog {
+    flex-direction: column;
+  }
+  .sidebar-blog {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  nav ul {
+    margin-top: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero-content h2 {
+    font-size: 1.8rem;
+  }
+}

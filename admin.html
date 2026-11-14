@@ -4,142 +4,142 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel Administrativo - Sindicato</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-        .painel-container { width: 100%; max-width: 480px; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); box-sizing: border-box; }
-        h2 { margin-top: 0; color: #333; text-align: center; font-size: 22px; }
-        label { display: block; margin: 15px 0 5px; font-weight: bold; color: #555; }
-        input[type="password"], select, textarea { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
-        textarea { resize: vertical; }
-        button { width: 100%; padding: 12px; background-color: #0056b3; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 200px; transition: background 0.2s; }
-        button:hover { background-color: #004085; }
-        button:disabled { background-color: #aaa; cursor: not-allowed; }
-        .status-msg { margin-top: 15px; text-align: center; font-weight: bold; font-size: 14px; }
-        .link-voltar { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; }
-    </style>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/admin.css">
 </head>
-<body>
+<body class="pagina-painel">
 
-<div class="painel-container">
-    <h2>🔒 Painel Admin - Alertas</h2>
-    
-    <!-- O FORMULÁRIO QUE ESTAVA FALTANDO -->
-    <form id="form-github-alerta">
-        <label for="senha-admin">Chave de Acesso:</label>
-        <input type="password" id="senha-admin" placeholder="Digite a senha do painel" required>
+    <div class="painel-container painel-container-largo">
+        <h2>🔒 Painel Administrativo</h2>
+        <p class="painel-subtitulo">
+            Preencha suas credenciais uma única vez para usar qualquer ferramenta abaixo.
+        </p>
 
-        <label for="token-github">Token do GitHub (ghp_...):</label>
-        <input type="password" id="token-github" placeholder="Cole seu token de segurança do GitHub" required>
+        <!-- CREDENCIAIS GLOBAIS -->
+        <div class="box-credenciais">
+            <label for="senha-admin" class="label-topo">Chave de Acesso:</label>
+            <input type="password" id="senha-admin" placeholder="Digite a senha do painel" required>
 
-        <label for="tipo-alerta">Tipo e Cor do Alerta:</label>
-        <select id="tipo-alerta" required>
-            <option value="alerta-urgente">🚨 Vermelho (Urgente / Importante)</option>
-            <option value="alerta-informativo">ℹ️ Azul (Informativo / Geral)</option>
-            <option value="alerta-sucesso">✅ Verde (Comunicado / Concluído)</option>
-        </select>
+            <label for="token-github">Token do GitHub (ghp_...):</label>
+            <input type="password" id="token-github" placeholder="Cole seu token de segurança do GitHub" required>
+        </div>
 
-        <label for="novo-texto-alerta">Texto do Alerta (HTML permitido):</label>
-        <textarea id="novo-texto-alerta" rows="5" placeholder="Ex: <strong>Assembleia:</strong> Quarta-feira..." required></textarea>
+        <hr class="divisor-painel">
+
+        <!-- FERRAMENTA 1: ALERTA DO TOPO -->
+        <form id="form-github-alerta">
+            <h3 class="titulo-ferramenta">1. Gerenciar Alerta do Topo</h3>
+
+            <label for="tipo-alerta">Status e Cor do Alerta:</label>
+            <select id="tipo-alerta" required>
+                <option value="alerta-urgente">🚨 Vermelho (Urgente / Importante)</option>
+                <option value="alerta-informativo">ℹ️ Azul (Informativo / Geral)</option>
+                <option value="alerta-sucesso">✅ Verde (Comunicado / Concluído)</option>
+                <option value="esconde">🚫 Desativar / Ocultar Alerta do Site</option>
+            </select>
+
+            <label for="novo-texto-alerta">Texto do Alerta (HTML permitido):</label>
+            <textarea id="novo-texto-alerta" rows="3" placeholder="Ex: <strong>Assembleia:</strong> Quarta-feira..."></textarea>
+            
+            <button type="submit" id="btn-salvar-alerta">Atualizar Alerta no Site</button>
+        </form>
+
+        <hr class="divisor-painel">
+
+        <!-- FERRAMENTA 2: GERENCIAR NOTÍCIAS DO BLOG -->
+        <div>
+            <form id="form-github-noticia">
+                <h3 class="titulo-ferramenta">2. Gerenciar Notícias do Blog</h3>
+
+                <label for="noticia-categoria">Categoria:</label>
+                <select id="noticia-categoria" required>
+                    <option value="Campanha Salarial">Campanha Salarial</option>
+                    <option value="Jurídico">Jurídico</option>
+                    <option value="Benefícios e Convênios">Benefícios e Convênios</option>
+                    <option value="Comunicado Oficial">Comunicado Oficial</option>
+                    <option value="Eventos">Eventos</option>
+                </select>
+
+                <label for="noticia-titulo">Título da Notícia:</label>
+                <input type="text" id="noticia-titulo" placeholder="Ex: Sindicato conquista reajuste no vale-alimentação" required>
+
+                <label for="noticia-resumo">Texto / Resumo da Matéria:</label>
+                <textarea id="noticia-resumo" rows="4" placeholder="Escreva os detalhes da notícia aqui..." required></textarea>
+
+                <label for="noticia-link">Link externo ou documento (Opcional):</label>
+                <input type="text" id="noticia-link" placeholder="Ex: https://... ou deixe em branco">
+
+                <button type="submit" id="btn-salvar-noticia" class="btn-azul-escuro">+ Publicar Nova Notícia no Blog</button>
+            </form>
+
+            <!-- LISTA PARA EXCLUIR NOTÍCIAS EXISTENTES -->
+            <div class="bloco-listagem">
+                <button type="button" id="btn-carregar-noticias" class="btn-listar">
+                    🔄 Listar Notícias Atuais para Excluir
+                </button>
+                <div id="lista-noticias-admin" class="container-lista-dinamica"></div>
+            </div>
+        </div>
+
+        <hr class="divisor-painel">
+
+                <!-- FERRAMENTA 3: GERENCIAR CONVÊNIOS -->
+        <div>
+            <h3 class="titulo-ferramenta">3. Gerenciar Convênios (Inserir / Exibir / Excluir)</h3>
+
+            <form id="form-github-convenio">
+                <label for="convenio-icone">Ícone (Emoji):</label>
+                <select id="convenio-icone" required>
+                    <option value="🏥">🏥 Saúde / Hospital / Clínica</option>
+                    <option value="🦷">🦷 Odontologia / Dentista</option>
+                    <option value="💊">💊 Farmácia / Drogaria</option>
+                    <option value="🎓">🎓 Educação / Faculdade / Escola</option>
+                    <option value="👓">👓 Ótica</option>
+                    <option value="🏋️">🏋️ Academia / Esporte</option>
+                    <option value="🛒">🛒 Comércio / Supermercado</option>
+                    <option value="⚖️">⚖️ Serviços / Jurídico</option>
+                </select>
+
+                <label for="convenio-titulo">Nome da Empresa / Parceiro:</label>
+                <input type="text" id="convenio-titulo" placeholder="Ex: Ótica Central de Pinhal" required>
+
+                <label for="convenio-desc">Descrição do Benefício:</label>
+                <textarea id="convenio-desc" rows="3" placeholder="Ex: Desconto válido para servidores e dependentes mediante apresentação da carteirinha." required></textarea>
+
+                <label for="convenio-tag">Etiqueta de Desconto / Vantagem:</label>
+                <input type="text" id="convenio-tag" placeholder="Ex: 20% de Desconto à vista" required>
+
+                <button type="submit" id="btn-salvar-convenio" class="btn-verde">+ Adicionar Novo Convênio</button>
+            </form>
+
+            <!-- LISTA COM CAIXA DE SELEÇÃO (EXIBIR NO INDEX) E EXCLUSÃO -->
+            <div class="bloco-listagem">
+                <button type="button" id="btn-carregar-convenios" class="btn-listar">
+                    🔄 Carregar Convênios (Selecionar Exibição / Excluir)
+                </button>
+                <div id="lista-convenios-admin" class="container-lista-dinamica"></div>
+                <button type="button" id="btn-salvar-visibilidade-convenios" class="btn-salvar-visibilidade esconde">
+                    💾 Salvar Seleção de Convênios no Index
+                </button>
+            </div>
+        </div>
+
+            <!-- LISTA PARA EXCLUIR CONVÊNIOS EXISTENTES -->
+            <div class="bloco-listagem">
+                <button type="button" id="btn-carregar-convenios" class="btn-listar">
+                    🔄 Listar Convênios Atuais para Excluir
+                </button>
+                <div id="lista-convenios-admin" class="container-lista-dinamica"></div>
+            </div>
+        </div>
         
-        <button type="submit" id="btn-salvar">Publicar Alerta Permanentemente</button>
-    </form>
-    
-    <div id="mensagem-status" class="status-msg"></div>
-    <a href="index.html" class="link-voltar">⬅ Voltar para o Site</a>
-</div>
+        <div id="mensagem-status" class="status-msg status-msg-painel"></div>
+        <a href="index.html" class="link-voltar">⬅ Voltar para o Site</a>
+    </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('form-github-alerta');
-    if (!form) return;
-
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const btn = document.getElementById('btn-salvar');
-        const status = document.getElementById('mensagem-status');
-        
-        const senhaDigitada = document.getElementById('senha-admin').value;
-        const githubToken = document.getElementById('token-github').value.trim();
-        const novaClasse = document.getElementById('tipo-alerta').value;
-        const novoTexto = document.getElementById('novo-texto-alerta').value;
-
-        const SENHA_CORRETA = "4321"; 
-        const USERNAME = "daniko1503"; 
-        const REPO = "si-sindicato"; 
-        const FILE_PATH = "index.html";
-
-        if (senhaDigitada !== SENHA_CORRETA) {
-            status.style.color = "red";
-            status.innerText = "❌ Senha do painel incorreta!";
-            return;
-        }
-        
-        btn.disabled = true;
-        status.style.color = "blue";
-        status.innerText = "Conectando ao GitHub...";
-
-        try {
-            const url = `https://github.com{USERNAME}/${REPO}/contents/${FILE_PATH}`;
-            
-            const response = await fetch(url, {
-                headers: { 
-                    "Authorization": `Bearer ${githubToken}`,
-                    "Accept": "application/vnd.github.v3+json"
-                }
-            });
-            
-            if (!response.ok) throw new Error("Token inválido ou sem permissão de acesso.");
-            
-            const fileData = await response.json();
-            const rawContent = decodeURIComponent(escape(atob(fileData.content)));
-            
-            let rotulo = "URGENTE";
-            if (novaClasse === "alerta-informativo") rotulo = "INFORMAÇÃO";
-            if (novaClasse === "alerta-sucesso") rotulo = "AVISO";
-
-            const novoBlocoAlerta = `<!-- PAINEL DE AVISOS URGENTES -->\n<div class="${novaClasse}" id="painel-alerta">\n    <div class="container alerta-content">\n        <span class="badge-alerta">${rotulo}</span>\n        <p>${novoTexto}</p>\n    </div>\n</div>`;
-                                  
-            // Regex ajustada para encontrar a div independentemente da ordem dos atributos
-            const regexPainelCompleto = /<!-- PAINEL DE AVISOS URGENTES -->[\s\(\S\)]*?<div[^>]*id="painel-alerta"[\s\(\S\)]*?<\/div>\s*<\/div>/;
-            
-            if (!regexPainelCompleto.test(rawContent)) {
-                throw new Error("Não localizamos o comentário e a estrutura 'painel-alerta' no index.html.");
-            }
-            
-            const conteudoModificado = rawContent.replace(regexPainelCompleto, novoBlocoAlerta);
-
-            const updateResponse = await fetch(url, {
-                method: "PUT",
-                headers: {
-                    "Authorization": `Bearer ${githubToken}`,
-                    "Content-Type": "application/json",
-                    "Accept": "application/vnd.github.v3+json"
-                },
-                body: JSON.stringify({
-                    message: "🚨 Alerta atualizado via Painel Admin",
-                    content: btoa(unescape(encodeURIComponent(conteudoModificado))),
-                    sha: fileData.sha
-                })
-            });
-
-            if (updateResponse.ok) {
-                status.style.color = "green";
-                status.innerText = "✅ Publicado com sucesso! O site foi alterado no GitHub Pages. Aguarde 1 minuto para atualizar.";
-                document.getElementById('novo-texto-alerta').value = '';
-            } else {
-                throw new Error("Erro ao salvar atualizações no repositório.");
-            }
-
-        } catch (error) {
-            status.style.color = "red";
-            status.innerText = "❌ Erro: " + error.message;
-        } finally {
-            btn.disabled = false;
-        }
-    });
-});
-</script>
-
+        <script src="js/admin-alerta.js"></script>
+        <script src="js/admin-blog.js"></script>
+        <script src="js/admin-convenios-listar.js"></script>
+        <script src="js/admin-convenios-acoes.js"></script>
 </body>
 </html>

@@ -1,0 +1,179 @@
+/* ==========================================================================
+   ESTILOS EXCLUSIVOS DO PAINEL ADMINISTRATIVO
+   ========================================================================== */
+body.pagina-painel {
+  padding: 40px 15px;
+}
+
+.painel-container-largo {
+  max-width: 580px;
+}
+
+.painel-subtitulo {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.box-credenciais {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 6px;
+  margin-top: 15px;
+  border: 1px solid #e9ecef;
+}
+
+.label-topo {
+  margin-top: 0 !important;
+}
+
+.divisor-painel {
+  margin: 25px 0;
+  border: 0;
+  border-top: 1px solid #eee;
+}
+
+.titulo-ferramenta {
+  color: #0d3b66;
+  font-size: 18px;
+}
+
+/* Padroniza os campos de texto do painel junto com senha, select e textarea */
+.painel-container input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Variações de cores para os botões de ação */
+.btn-azul-escuro {
+  background-color: #0d3b66 !important;
+}
+
+.btn-azul-escuro:hover {
+  background-color: #082542 !important;
+}
+
+.btn-verde {
+  background-color: #198754 !important;
+}
+
+.btn-verde:hover {
+  background-color: #146c43 !important;
+}
+
+.btn-listar {
+  background-color: #6c757d !important;
+  font-size: 14px !important;
+  padding: 10px !important;
+}
+
+.btn-listar:hover {
+  background-color: #5c636a !important;
+}
+
+/* Lista dinâmica de itens para exclusão */
+.bloco-listagem {
+  margin-top: 25px;
+}
+
+.container-lista-dinamica {
+  margin-top: 15px;
+}
+
+.item-convenio-admin,
+.item-lista-admin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  padding: 10px 12px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+
+.item-convenio-admin span,
+.item-lista-admin span {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.item-lista-admin small {
+  display: block;
+  font-weight: normal;
+  color: #666;
+  font-size: 11.5px;
+}
+
+.btn-excluir-item {
+  width: auto !important;
+  margin-top: 0 !important;
+  padding: 6px 12px !important;
+  background-color: #dc3545 !important;
+  font-size: 12px !important;
+  flex-shrink: 0;
+}
+
+.btn-excluir-item:hover {
+  background-color: #b02a37 !important;
+}
+
+.status-msg-painel {
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 5px;
+}
+/* ==========================================================================
+   CAIXA DE SELEÇÃO DE VISIBILIDADE DOS CONVÊNIOS
+   ========================================================================== */
+.info-convenio-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+.info-convenio-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #0d3b66;
+  flex-shrink: 0;
+}
+
+.badge-status-visivel {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-left: 6px;
+}
+
+.status-ativo {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-oculto {
+  background-color: #e2e3e5;
+  color: #41464b;
+}
+
+.btn-salvar-visibilidade {
+  background-color: #0d3b66 !important;
+  margin-top: 12px !important;
+  font-size: 14px !important;
+  padding: 10px !important;
+}
+
+.btn-salvar-visibilidade:hover {
+  background-color: #082542 !important;
+}

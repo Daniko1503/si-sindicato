@@ -4,51 +4,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Departamento Jurídico - S.F.P.C.A.E.M.P.</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Atendimento jurídico especializado para servidores públicos municipais de Espírito Santo do Pinhal - SP.">
+    <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
+
+    <!-- MENU DE NAVEGAÇÃO -->
     <header>
         <div class="container header-container">
-            <div class="logo"><h1>S.F.P.C.A.E.M.P.</h1></div>
+            <div class="logo" style="display: flex; align-items: center; gap: 15px;">
+                <img src="logo.png" alt="Logo S.F.P.C.A.E.M.P." style="height: 50px; width: auto;">
+                <div>
+                    <h1>S.F.P.C.A.E.M.P.</h1>
+                    <p>Espírito Santo do Pinhal - SP</p>
+                </div>
+            </div>
             <nav>
                 <ul>
                     <li><a href="index.html">Início</a></li>
                     <li><a href="quem-somos.html">Quem Somos</a></li>
                     <li><a href="blog.html">Notícias/Blog</a></li>
                     <li><a href="juridico.html">Jurídico</a></li>
+                    <li><a href="index.html#convenios">Convênios</a></li>
                     <li><a href="index.html#filiar">Sindicalize-se</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main class="container secao">
-        <h2 class="titulo-secao">Atendimento e Plantão Jurídico</h2>
-        
+    <!-- ÁREAS DE ATUAÇÃO JURÍDICA -->
+    <section class="container secao">
+        <h2 class="titulo-secao">Departamento Jurídico do Servidor</h2>
+        <p style="text-align: center; max-width: 700px; margin: -20px auto 40px auto; color: #666;">
+            O S.F.P.C.A.E.M.P. oferece assessoria jurídica gratuita aos servidores filiados em questões administrativas, estatutárias e previdenciárias.
+        </p>
+
         <div class="grid-noticias">
             <div class="card-noticia">
-                <h3>Horários de Plantão</h3>
-                <p>Nossos advogados especialistas em Direito Administrativo atendem nos seguintes dias:</p>
-                <p style="margin-top: 10px;">🗓️ **Terças e Quintas:** das 09h às 12h e das 14h às 17h.</p>
-                <p>📞 Necessário agendamento prévio pela secretaria do sindicato.</p>
+                <span class="categoria">Direito Administrativo</span>
+                <h3>Sindicâncias e Processos (PAD)</h3>
+                <p>Acompanhamento técnico e defesa integral do servidor em sindicâncias e processos administrativos disciplinares instaurados pela administração.</p>
             </div>
-            
-            <div class="card-noticia" style="border-left-color: #eeaf61;">
-                <h3>Ações Coletivas em Andamento</h3>
-                <ul>
-                    <li style="margin-bottom: 10px;">**Processo nº 12345-XX:** Cobrança retroativa das perdas do plano de cargos da Saúde (Fase de execução).</li>
-                    <li>**Processo nº 67890-XX:** Correção do pagamento do adicional de insalubridade da equipe de Obras e Serviços Públicos.</li>
-                </ul>
+
+            <div class="card-noticia">
+                <span class="categoria">Carreira e Remuneração</span>
+                <h3>Progressões, Adicionais e Férias</h3>
+                <p>Análise de cálculos de quinquênios, sexta-parte, adicional de insalubridade/periculosidade, licença-prêmio e enquadramento funcional.</p>
+            </div>
+
+            <div class="card-noticia">
+                <span class="categoria">Previdência Municipal</span>
+                <h3>Aposentadoria e Abono Permanência</h3>
+                <p>Orientação sobre contagem de tempo de contribuição, regras de transição, aposentadoria especial e pedidos de abono de permanência.</p>
             </div>
         </div>
-    </main>
+    </section>
 
-    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-<a href="https://wa.me." class="whatsapp-flutuante" target="_blank">
-    <span>💬 WhatsApp do Sindicato</span>
-</a>
+    <!-- ORIENTAÇÕES E DOCUMENTOS NECESSÁRIOS -->
+    <section class="bg-cinza secao">
+        <div class="container" style="max-width: 850px;">
+            <div class="form-container" style="max-width: 100%;">
+                <h2>📋 Documentos para Atendimento</h2>
+                <p>Para agilizar sua consulta com nosso corpo jurídico, tenha em mãos (físico ou digital):</p>
+                
+                <ul style="margin-left: 20px; margin-bottom: 25px; color: #444; line-height: 1.8;">
+                    <li><strong>Documento de Identidade (RG/CPF)</strong> e comprovante de endereço atualizado;</li>
+                    <li><strong>Últimos 3 holerites</strong> (ou ficha financeira completa, dependendo do caso);</li>
+                    <li><strong>Portaria de nomeação</strong> ou cópia da carteira de trabalho/contrato;</li>
+                    <li><strong>Protocolos, ofícios ou notificações</strong> recebidas da secretaria ou departamento de RH.</li>
+                </ul>
 
-<script src="script.js"></script>
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 6px; color: #0d3b66; margin-bottom: 20px; font-size: 0.95rem;">
+                    <strong>Plantão Jurídico:</strong> Os atendimentos presenciais na sede ocorrem mediante agendamento prévio pelo WhatsApp ou telefone do sindicato.
+                </div>
 
+                <a href="https://wa.me." target="_blank" class="btn-enviar" style="display: block; text-align: center; text-decoration: none;">
+                    Agendar Horário no Jurídico via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3>S.F.P.C.A.E.M.P.</h3>
+                <p>Sindicato dos Funcionários Públicos da Câmara, Autarquias e Prefeitura de Espírito Santo do Pinhal - SP.</p>
+            </div>
+            <div>
+                <h4>Atendimento</h4>
+                <p>Segunda a Sexta: 08h às 17h</p>
+                <p>Espírito Santo do Pinhal - SP</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 S.F.P.C.A.E.M.P. - Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me" class="whatsapp-flutuante" target="_blank">
+        <span>💬 WhatsApp do Sindicato</span>
+    </a>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
