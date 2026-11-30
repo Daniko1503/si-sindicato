@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const SENHA_CORRETA = "4321";
-    const API_URL = ["https:/", "://github.com", "repos", "daniko1503", "si-sindicato", "contents", "index.html"].join("/");
+    const API_URL = ["https:/", "api.github.com", "repos", "daniko1503", "si-sindicato", "contents", "index.html"].join("/");
 
     const formConvenio = document.getElementById("form-github-convenio");
     const btnCarregar = document.getElementById("btn-carregar-convenios");
