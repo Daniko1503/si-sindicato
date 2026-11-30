@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const SENHA_CORRETA = "4321";
-    const API_URL = "https://github.com";
+    const API_URL = ["https:/", "://github.com", "repos", "daniko1503", "si-sindicato", "contents", "index.html"].join("/");
 
     const btnSalvarVisibilidade = document.getElementById("btn-salvar-visibilidade-convenios");
     const status = document.getElementById("mensagem-status");
